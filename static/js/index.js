@@ -12,7 +12,7 @@ const images = [];
 function loadData(data) {
 	const shown = tree.childElementCount - 1;
 
-	for(let i = shown + 1; i < data.length; ++i) {
+	for(let i = shown; i < data.length; ++i) {
 		const {img, x, y, message} = data[i];
 		const el = document.createElement('img');
 

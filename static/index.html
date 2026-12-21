@@ -1,26 +1,46 @@
 <!DOCTYPE html>
 <html lang='en-GB'>
 <head>
-    <meta charset='utf-8'>
-    <meta name='viewport' content='width=device-width, initial-scale=1'>
-    <meta name='darkreader-lock'> <!-- Tells DR to fuck off -->
-    <meta name='theme-color' content='black'>
-    <meta name='color-scheme' content='dark'>
-    <title>Decorate the tree :3</title>
-    <link rel='icon' href='https://roz.is-a-kitty.cat/favicon.ico'>
-    <link rel='apple-touch-icon' href='https://roz.is-a-kitty.cat/favicon.ico'>
-    <link rel='stylesheet' href='css/index.css'>
+	<meta charset='utf-8'>
+	<meta name='viewport' content='width=device-width, initial-scale=1'>
+	<meta name='darkreader-lock'> <!-- Tells DR to fuck off -->
+	<meta name='theme-color' content='black'>
+	<meta name='color-scheme' content='dark'>
+	<title>Decorate the tree :3</title>
+	<link rel='icon' href='https://roz.is-a-kitty.cat/favicon.ico'>
+	<link rel='apple-touch-icon' href='https://roz.is-a-kitty.cat/favicon.ico'>
+	<link rel='stylesheet' href='css/index.css'>
 
-    <meta property='og:title' content='Decorate the tree'>
-    <meta property='og:description' content='leave me messages and decorate the tree :3'>
-    <meta property='og:image' content='https://roz.is-a-kitty.cat/favicon.ico'>
-    <meta property='og:locale' content='en_GB'>
+	<meta property='og:title' content='Decorate the tree'>
+	<meta property='og:description' content='leave me messages and decorate the tree :3'>
+	<meta property='og:image' content='https://roz.is-a-kitty.cat/favicon.ico'>
+	<meta property='og:locale' content='en_GB'>
 </head>
 <body>
-    <img id='tree' src='img/tree.png' alt='Christmas tree'>
-    <div id='right'>
-        <h1>Leave me messages :3</h1>
-    </div>
-    <script src='js/index.js'></script>
+	<div id='tree'>
+		<img src='img/tree.png' alt='Christmas tree' draggable='false'>
+	</div>
+	<div id='right'>
+		<h1>Leave me messages :3</h1>
+		<p>Click on the tree to add a message</p>
+		<p>Hover over an ornament to see its message</p>
+	</div>
+
+	<dialog id='add-message-dialogue' closedby='any'>
+		<form id='add-message-form'>
+			<div id='ornament-picker'></div>
+			<br>
+			<label for='message'>Message:</label>
+			<br>
+			<br>
+			<textarea id='message' minlength='1' maxlength='200' required rows='4'></textarea>
+			<br>
+			<br>
+
+			<button type='submit'>Add</button>
+			<button id='cancel-btn'>Cancel</button>
+		</form>
+	</dialog>
+	<script src='js/index.js'></script>
 </body>
 </html>

@@ -8,10 +8,34 @@ a {
 }
 
 #tree {
+    position: relative;
     float: left;
     max-height: 95vh;
+    user-select: none;
+
+    > img {
+        max-height: inherit;
+    }
 }
 
 #right {
     float: right;
+}
+
+#ornament-picker {
+    user-select: none;
+}
+
+label[for^='ornament']:has(+ input[name='ornament']:checked) > img {
+    background-color: #2c2b42;
+    border: lightslategray solid 3px;
+    border-radius: 5px;
+}
+
+input[name='ornament'] {
+    visibility: hidden;
+}
+
+textarea {
+    width: 90vh;
 }

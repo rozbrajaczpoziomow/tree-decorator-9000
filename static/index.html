@@ -23,7 +23,7 @@
 	<div id='right'>
 		<h1>Place ornaments :3</h1>
 		<p>Click on the tree to add an ornament</p>
-		<p>Hover over an ornament to see its message</p>
+		<p>Hover/click an ornament to see its message</p>
 	</div>
 
 	<dialog id='add-message-dialogue' closedby='any'>
@@ -41,6 +41,13 @@
 			<button id='cancel-btn'>Cancel</button>
 		</form>
 	</dialog>
+
+	<dialog id='ornament-dialogue' closedby='any'>
+		<p id='ornament-message'></p>
+		<br>
+		<button commandfor='ornament-dialogue' command='close'>Close</button>
+	</dialog>
+
 	<script src='js/index.js'></script>
 </body>
 </html>

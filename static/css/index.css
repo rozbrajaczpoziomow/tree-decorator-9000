@@ -20,7 +20,7 @@ a {
 
     > img {
         max-height: inherit;
-        cursor: default;
+        cursor: pointer;
     }
 
     > .ornament {

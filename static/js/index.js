@@ -1,4 +1,11 @@
-const tree = document.getElementById('tree');
+const tree = document.getElementById('tree'); // <div> holding the tree + ornaments
+const ornamentDialogue = document.getElementById('ornament-dialogue'); // <dialog> for showing ornament messages
+const ornamentMessage = document.getElementById('ornament-message'); // <p> ornament message content
+const addMessageDialogue = document.getElementById('add-message-dialogue'); // <dialog> for adding a new ornament
+const addMessageForm = document.getElementById('add-message-form'); // <form> for adding a new ornament
+const message = document.getElementById('message'); // <textarea> message for new ornament
+const cancelBtn = document.getElementById('cancel-btn'); // <button> cancel for addMessageDialogue
+const ornamentPicker = document.getElementById('ornament-picker'); // <div> radial input holder
 
 const images = [];
 
@@ -17,16 +24,15 @@ function loadData(data) {
 		el.style.top = `${y}%`;
 		el.classList.add('ornament');
 		el.draggable = false;
-		// don't allow images too close to eachother by cancelling 'click' on already hanged ornaments
 		el.addEventListener('click', ev => {
 			ev.stopImmediatePropagation();
+			ornamentMessage.textContent = message;
+			ornamentDialogue.showModal();
 		});
 
 		tree.appendChild(el);
 	}
 }
-
-const ornamentPicker = document.getElementById('ornament-picker');
 
 function createImages() {
 	let first = true;
@@ -61,11 +67,6 @@ async function update() {
 		createImages();
 	}
 }
-
-const addMessageDialogue = document.getElementById('add-message-dialogue');
-const addMessageForm = document.getElementById('add-message-form');
-const message = document.getElementById('message');
-const cancelBtn = document.getElementById('cancel-btn');
 
 tree.addEventListener('click', ev => {
 	const rect = tree.getBoundingClientRect();

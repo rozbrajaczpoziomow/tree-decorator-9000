@@ -1,6 +1,7 @@
 body {
     background: url('https://roz.is-a-kitty.cat/other/bg.png') repeat;
     font-family: 'Monocraft', 'DejaVu Sans Mono', 'Consolas', monospace;
+    max-width: 1000px;
 }
 
 a {
@@ -20,6 +21,11 @@ a {
     > img {
         max-height: inherit;
         cursor: default;
+    }
+
+    > .ornament {
+        animation: 4s ease-in-out infinite wiggle;
+        transform-origin: center top;
     }
 }
 
@@ -42,6 +48,12 @@ input[name='ornament'] {
     display: none;
 }
 
-textarea {
-    width: 90vh;
+@keyframes wiggle {
+    0%, 100% {
+        transform: rotate(5deg);
+    }
+
+    50% {
+        transform: rotate(-5deg);
+    }
 }

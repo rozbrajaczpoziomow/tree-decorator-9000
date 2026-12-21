@@ -1,6 +1,7 @@
 import express from 'express';
 
 const app = express();
+app.disable('x-powered-by');
 app.use(express.json());
 
 // reverse proxy
@@ -8,6 +9,10 @@ app.set('trust proxy');
 app.use((req, res, next) => {
 	if(req.url.startsWith('/tree'))
 		req.url = req.url.substring('/tree'.length);
+
+	if(req.url.length == 0)
+		req.url = '/';
+
 	next();
 });
 

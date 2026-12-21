@@ -3,10 +3,10 @@ const tree = document.getElementById('tree');
 const images = [];
 
 function loadData(data) {
-	while(tree.childElementCount > 1)
-		tree.children[1].remove();
+	const shown = tree.childElementCount - 1;
 
-	for(const {img, x, y, message} of data) {
+	for(let i = shown + 1; i < data.length; ++i) {
+		const {img, x, y, message} = data[i];
 		const el = document.createElement('img');
 
 		el.src = `img/${img}.png`;
@@ -15,6 +15,7 @@ function loadData(data) {
 		el.style.maxWidth = el.style.maxHeight = '100px';
 		el.style.left = `${x}%`;
 		el.style.top = `${y}%`;
+		el.classList.add('ornament');
 		el.draggable = false;
 		// don't allow images too close to eachother by cancelling 'click' on already hanged ornaments
 		el.addEventListener('click', ev => {

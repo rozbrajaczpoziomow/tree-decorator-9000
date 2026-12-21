@@ -1,0 +1,9 @@
+{
+	"tasks": {
+		"dev": "deno run --watch -A server.ts",
+		"start": "deno run -A server.ts"
+	},
+	"imports": {
+		"express": "npm:express@^5.3.0"
+	}
+}

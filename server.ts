@@ -3,6 +3,14 @@ import express from 'express';
 const app = express();
 app.use(express.json());
 
+// reverse proxy
+app.set('trust proxy');
+app.use((req, res, next) => {
+	if(req.url.startsWith('/tree'))
+		req.url = req.url.substring('/tree'.length);
+	next();
+});
+
 type Data = {img: string; x: number; y: number; message: string;}[];
 
 const data: Data = [];
@@ -32,7 +40,7 @@ app.post('/data', (req, res) => {
 	data.push({img: body.img, x: body.x, y: body.y, message: body.message});
 	res.send(JSON.stringify(data));
 	Deno.writeTextFileSync('data.json', JSON.stringify(data));
-	console.log(`${Date.now()} message added, now there's ${data.length} messages`);
+	console.log(`${Date.now()} ornament added, now there's ${data.length}`);
 });
 
 app.use(express.static('static'));

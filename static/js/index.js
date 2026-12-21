@@ -68,8 +68,8 @@ const cancelBtn = document.getElementById('cancel-btn');
 
 tree.addEventListener('click', ev => {
 	const rect = tree.getBoundingClientRect();
-	const x = (ev.clientX - rect.x) / rect.width;
-	const y = (ev.clientY - rect.y) / rect.height;
+	const x = Math.max(0, (ev.clientX - rect.left - 50) / rect.width);
+	const y = Math.max(0, (ev.clientY - rect.top - 50) / rect.height);
 	addMessageDialogue.dataset.x = x.toString();
 	addMessageDialogue.dataset.y = y.toString();
 	addMessageDialogue.showModal();
@@ -110,3 +110,4 @@ cancelBtn.addEventListener('click', () => {
 });
 
 update();
+setInterval(update, 1000); // refresh tree every second (less if the tab is unfocused)

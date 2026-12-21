@@ -13,8 +13,13 @@ a {
     max-height: 95vh;
     user-select: none;
 
+    > #tree-img {
+        cursor: crosshair;
+    }
+
     > img {
         max-height: inherit;
+        cursor: default;
     }
 }
 
@@ -34,6 +39,7 @@ label[for^='ornament']:has(+ input[name='ornament']:checked) > img {
 
 input[name='ornament'] {
     visibility: hidden;
+    display: none;
 }
 
 textarea {
